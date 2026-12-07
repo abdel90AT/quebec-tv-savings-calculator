@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur d'Économies Télé &amp; Câble au Québec (2026 CAD)</title>
+  <meta name="description" content="Outil gratuit 2026 pour calculer vos économies annuelles en dollars canadiens (CAD) en comparant Vidéotron Helix, Bell Fibe Télé, RDS, TVA Sports et l'IPTV 4K au Québec.">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root { --bg:#060B19; --card:#111D3D; --cyan:#00E5FF; --blue:#1E6BFF; --txt:#F4F8FF; --muted:#B8C7E0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; padding:32px 16px 64px; }
+    .container { max-width:940px; margin:0 auto; }
+    .badge { display:inline-block; background:rgba(0,229,255,0.12); border:1px solid rgba(0,229,255,0.42); color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; padding:6px 14px; border-radius:999px; }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.1; margin:14px 0 12px; letter-spacing:-0.03em; }
+    h1 span { color:var(--cyan); }
+    p.lead { color:var(--muted); font-size:16px; max-width:720px; margin:0 0 28px; }
+    a { color:var(--cyan); }
+    .calc-box { background:linear-gradient(150deg,#111D3D,#081024); border:1.5px solid rgba(0,229,255,0.42); border-radius:24px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.5); margin-bottom:36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:24px; align-items:start; }
+    .row-lbl { display:flex; justify-content:space-between; align-items:center; background:#0B132B; border:1px solid rgba(96,165,250,0.25); padding:12px 14px; border-radius:13px; margin-bottom:10px; cursor:pointer; font-weight:700; font-size:14px; }
+    .row-lbl b { color:var(--cyan); }
+    .res-box { background:linear-gradient(155deg,#123175,#040814); border:1.5px solid rgba(0,229,255,0.5); border-radius:20px; padding:26px 20px; text-align:center; }
+    .big-num { font-size:clamp(38px,5vw,54px); font-weight:900; color:var(--cyan); margin:10px 0; line-height:1.05; }
+    .btn { display:inline-block; background:var(--cyan); color:#030B1A; font-weight:900; text-decoration:none; padding:14px 22px; border-radius:999px; margin-top:14px; width:100%; }
+    .prose { background:#0B132B; border:1px solid rgba(96,165,250,0.22); border-radius:20px; padding:28px; }
+    .prose h2 { margin-top:0; font-size:22px; }
+    .links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:18px; }
+    .link-card { display:block; background:#111D3D; border:1px solid rgba(96,165,250,0.24); border-radius:14px; padding:14px 16px; text-decoration:none; color:var(--txt); font-weight:700; }
+    .link-card small { display:block; color:var(--muted); font-weight:400; margin-top:4px; font-size:12.5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Outil Open-Source Québec 2026 · Devise CAD</span>
+    <h1>Calculateur d'Économies <span>Câble vs Streaming 4K Québec</span></h1>
+    <p class="lead">Estimez combien votre ménage québécois dépense chaque année pour la télévision par câble, les chaînes sportives de la LNH (RDS, TVA Sports) et les applications sur demande en dollars canadiens (CAD).</p>
+
+    <div class="calc-box">
+      <div class="grid">
+        <div>
+          <label class="row-lbl"><span><input type="checkbox" class="add" data-c="58" checked style="accent-color:#00E5FF"> Télé de base (Helix / Bell Fibe)</span><b>58 $/mois</b></label>
+          <label class="row-lbl"><span><input type="checkbox" class="add" data-c="38" checked style="accent-color:#00E5FF"> Sports LNH (RDS + TVA Sports + TSN)</span><b>38 $/mois</b></label>
+          <label class="row-lbl"><span><input type="checkbox" class="add" data-c="22" checked style="accent-color:#00E5FF"> Cinéma VF (Super Écran + Crave)</span><b>22 $/mois</b></label>
+          <label class="row-lbl"><span><input type="checkbox" class="add" data-c="34" checked style="accent-color:#00E5FF"> VOD (Netflix Standard + Disney+)</span><b>34 $/mois</b></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+            <button id="b1" type="button" onclick="setS(1)" style="padding:11px;border-radius:11px;border:1.5px solid #00E5FF;background:#00E5FF;color:#030B1A;font-weight:900;cursor:pointer;">1 Écran (89,99 $/an)</button>
+            <button id="b2" type="button" onclick="setS(2)" style="padding:11px;border-radius:11px;border:1.5px solid rgba(96,165,250,0.35);background:#0B132B;color:#B8C7E0;font-weight:800;cursor:pointer;">2 Écrans (139,99 $/an)</button>
+          </div>
+        </div>
+        <div class="res-box">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#93C5FD;font-weight:800;">Économie Annuelle Estimée</div>
+          <div id="save" class="big-num">1 734,01 $ CA</div>
+          <div style="font-size:13.5px;">Facture actuelle : <s id="old" style="color:#FCA5A5;">1 824,00 $</s> → Forfait VIP : <strong id="nw" style="color:#00E5FF;">89,99 $/an</strong></div>
+          <a class="btn" href="https://iptv-quebec-pro.shop/essai-gratuit/">Tester Gratuitement 24h sur IPTV Québec Pro ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2>Ressources &amp; Guides de Référence au Québec (2026)</h2>
+      <p>Méthodologie basée sur les grilles tarifaires résidentielles moyennes au Québec avant taxes (forfait télé de base, options sportives LNH, chaînes cinéma francophones et location d'équipement) comparées aux forfaits annuels sans contrat d'<a href="https://iptv-quebec-pro.shop/">IPTV Québec Pro</a>.</p>
+      <div class="links-grid">
+        <a class="link-card" href="https://iptv-quebec-pro.shop/couper-le-cable-quebec/">Guide : Couper le Câble au Québec<small>Méthode en 3 étapes en gardant Internet illimité.</small></a>
+        <a class="link-card" href="https://iptv-quebec-pro.shop/tarifs/">Grille des Tarifs &amp; Forfaits CAD<small>Forfaits 1 Écran et 2 Écrans dès 7,50 $ CA/mois.</small></a>
+        <a class="link-card" href="https://iptv-quebec-pro.shop/regarder-hockey-iptv/">Regarder la LNH en 60fps au Québec<small>RDS, TVA Sports, TSN et réglages anti-saccade.</small></a>
+        <a class="link-card" href="https://iptv-quebec-pro.shop/meilleur-iptv-quebec/">Comparatif Meilleur IPTV Québec 2026<small>Tests aux heures de pointe du samedi soir.</small></a>
+        <a class="link-card" href="https://iptv-quebec-pro.shop/installer-iptv-firestick/">Tutoriel Amazon Fire TV Stick 4K<small>Codes Downloader TiviMate &amp; Smarters Pro.</small></a>
+        <a class="link-card" href="https://iptv-quebec-pro.shop/iptv-cote-nord-regions-quebec/">IPTV Montréal, Québec &amp; Côte-Nord<small>Optimisation Fibre optique régionale et Starlink.</small></a>
+      </div>
+    </div>
+  </div>
+  <script>
+    var sc = 1;
+    function fmt(n){ var p = n.toFixed(2).split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' '); return p[0]+','+p[1]+' $'; }
+    function calc(){
+      var m = 0; document.querySelectorAll('.add:checked').forEach(function(c){ m += parseFloat(c.dataset.c); });
+      if(sc===2 && m>0) m += 18;
+      var yOld = m*12, yNew = sc===1 ? 89.99 : 139.99, sv = Math.max(0, yOld - yNew);
+      document.getElementById('old').textContent = fmt(yOld);
+      document.getElementById('nw').textContent = fmt(yNew)+'/an';
+      document.getElementById('save').textContent = fmt(sv)+' CA';
+    }
+    function setS(n){
+      sc = n;
+      document.getElementById('b1').style.background = n===1 ? '#00E5FF' : '#0B132B';
+      document.getElementById('b1').style.color = n===1 ? '#030B1A' : '#B8C7E0';
+      document.getElementById('b2').style.background = n===2 ? '#00E5FF' : '#0B132B';
+      document.getElementById('b2').style.color = n===2 ? '#030B1A' : '#B8C7E0';
+      calc();
+    }
+    document.querySelectorAll('.add').forEach(function(c){ c.addEventListener('change', calc); });
+  </script>
+</body>
+</html>
